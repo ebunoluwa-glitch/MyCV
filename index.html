@@ -17,12 +17,13 @@
     --bg: #f6f7f4;
     --surface: #ffffff;
     --ink: #17212b;
-    --muted: #3370ad;
-    --rule: #3b8b09;
+    --muted: #4b5b69;
+    --rule: #d9e0d6;
     --brand: #1d3b34;
-    --brand-ink: #479727;
+    --brand-ink: #eef4ee;
+    --blue: #2c6aa0;
     --accent: #2f6b4f;
-    --accent-soft: #0bbe41;
+    --accent-soft: #e3efe7;
     --serif: "Newsreader", Georgia, "Times New Roman", serif;
     --sans: "Public Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
     --radius: 6px;
@@ -38,6 +39,7 @@
       --brand-ink: #eef3ec;
       --accent: #86c3a2;
       --accent-soft: #1f2d26;
+      --blue: #8db8e3;
     }
   }
   * { box-sizing: border-box; }
@@ -52,7 +54,7 @@
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
   }
-  a { color: var(--accent); text-underline-offset: 3px; }
+  a { color: var(--blue); text-underline-offset: 3px; }
   a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
   .wrap { width: min(100% - 2.5rem, 62rem); margin-inline: auto; }
 
@@ -67,10 +69,10 @@
   .topbar .mark { font-family: var(--serif); font-weight: 600; font-size: 1.1rem; color: var(--ink); text-decoration: none; }
   .topbar nav { display: flex; gap: 1.4rem; overflow-x: auto; }
   .topbar nav a { color: var(--muted); text-decoration: none; font-size: 0.93rem; white-space: nowrap; padding: 0.3rem 0; border-bottom: 2px solid transparent; }
-  .topbar nav a:hover { color: var(--ink); border-bottom-color: var(--accent); }
+  .topbar nav a:hover { color: var(--ink); border-bottom-color: var(--blue); }
 
   /* Hero */
-  .hero { background: var(--brand); color: var(--brand-ink); padding: 4.5rem 0 4rem; }
+  .hero { background: linear-gradient(135deg, var(--brand) 0%, #234a40 100%); color: var(--brand-ink); padding: 4.5rem 0 4rem; border-bottom: 4px solid var(--blue); }
   .hero .wrap { display: grid; grid-template-columns: 1.4fr 1fr; gap: 3rem; align-items: start; }
   .hero h1 {
     font-family: var(--serif); font-weight: 600;
@@ -101,13 +103,14 @@
   section { padding: 3rem 0; border-bottom: 1px solid var(--rule); }
   section:last-of-type { border-bottom: 0; }
   .section-grid { display: grid; grid-template-columns: 13rem 1fr; gap: 2rem; }
-  h2.section-title { font-family: var(--serif); font-weight: 600; font-size: 1.6rem; margin: 0; letter-spacing: -0.005em; }
+  h2.section-title { position: relative; padding-top: 0.9rem; font-family: var(--serif); font-weight: 600; font-size: 1.6rem; margin: 0; letter-spacing: -0.005em; }
+  h2.section-title::before { content: ""; position: absolute; top: 0; left: 0; width: 2.2rem; height: 3px; background: var(--accent); }
   h3 { font-size: 1.05rem; font-weight: 600; margin: 0; }
   p { margin: 0 0 1rem; max-width: 66ch; }
   .meta { color: var(--muted); font-size: 0.92rem; }
 
   .pill-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.55rem; }
-  .pill-list li { background: var(--accent-soft); border-radius: 999px; padding: 0.35rem 0.95rem; font-size: 0.92rem; }
+  .pill-list li { background: var(--accent-soft); border: 1px solid var(--rule); border-radius: 999px; padding: 0.35rem 0.95rem; font-size: 0.92rem; }
 
   /* Experience */
   .role { border-left: 3px solid var(--accent); padding-left: 1.4rem; }
@@ -117,7 +120,7 @@
 
   /* Cards */
   .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; }
-  .card { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); padding: 1.2rem 1.3rem; }
+  .card { background: var(--surface); border: 1px solid var(--rule); border-top: 3px solid var(--accent); border-radius: var(--radius); padding: 1.2rem 1.3rem; box-shadow: 0 1px 2px rgba(23,33,43,0.04); }
   .card p { margin: 0.35rem 0 0; font-size: 0.95rem; color: var(--muted); }
   .card .meta { margin-top: 0.4rem; }
 
@@ -138,7 +141,7 @@
 
   /* Print / Save as PDF: plain one-column CV */
   @media print {
-    :root { --bg:#fff; --surface:#fff; --ink:#000; --muted:#333; --rule:#bbb; --accent:#000; --accent-soft:#eee; --brand:#fff; --brand-ink:#000; }
+    :root { --bg:#fff; --surface:#fff; --ink:#000; --muted:#333; --rule:#bbb; --accent:#000; --accent-soft:#eee; --brand:#fff; --brand-ink:#000; --blue:#000; }
     body { font-size: 10.5pt; line-height: 1.45; }
     .topbar, .btn-row, .glance, footer { display: none; }
     .hero { background: #fff; color: #000; padding: 0 0 0.8rem; border-bottom: 2px solid #000; }
@@ -151,7 +154,7 @@
     section { padding: 0.9rem 0; break-inside: avoid; }
     .section-grid { display: block; }
     h2.section-title { font-size: 13pt; margin-bottom: 0.4rem; }
-    .card { border: 0; padding: 0; }
+    .card { border: 0; box-shadow: none; padding: 0; }
     .pill-list li { background: none; border: 1px solid #999; border-radius: 3px; padding: 0.1rem 0.5rem; }
     a { color: #000; text-decoration: none; }
   }
@@ -194,7 +197,7 @@
         <dt>Trained</dt>
         <dd>Nigerian Army Cyber Warfare School, Giri, Abuja (2026)</dd>
         <dt>Looking for</dt>
-        <dd>IT support, cybersecurity, network administration, computer technical support, data entry</dd>
+        <dd>IT Support (Tier 1/2), cybersecurity, network administration, computer technical support</dd>
       </dl>
     </aside>
   </div>
